@@ -2,9 +2,9 @@ Instagram 프로페셔널 계정(비즈니스 및 크리에이터 계정)에서 
 
 API를 통해 미디어를 가져와서 게시하고, 미디어에 달린 댓글을 관리하고 답글을 달며, 다른 Instagram 사용자에게 @언급된 미디어를 식별하고, 해시태그가 포함된 미디어를 찾고, 다른 Instagram 비즈니스 및 크리에이터에 대한 기본 메타데이터와 지표를 가져올 수 있습니다.
 
-# [Instagram Graph API Guides](https://developers.facebook.com/docs/instagram-api/guides)
+# [1. Instagram Graph API Guides](https://developers.facebook.com/docs/instagram-api/guides)
 
-## Usage
+## 1-1. Usage
 - Facebook 계정과 Instagram 계정
 - 해당 계정에 연결된 Facebook 페이지
 - 해당 Facebook 페이지에서 작업을 수행 할 수 있는 Facebook 개발자 계정
@@ -14,7 +14,7 @@ API를 통해 미디어를 가져와서 게시하고, 미디어에 달린 댓글
 
 <br>
 
-## API 제한사항
+## 1-2. API 제한사항
 - 사용 제한에 도달하면 앱이 보내는 이후의 모든 요청이 실패하고 호출 수가 제한 미만으로 떨어질 정도로 시간이 충분히 결과할 때까지 API가 오류 코드를 반환합니다.
 - `X-App-Usage` HTTP 헤더에서 앱이 얼마나 제한에 가까워졌는지, 제한에 도달한 경우 언제 호출을 다시 보낼 수 있는지 확인하세요.
 - API요청 개인 사용자 앱 1당 시간 당 200회   
@@ -48,7 +48,7 @@ x-app-usage: {
 
 <br>
 
-## 그 외 참고사항
+## 1-3. 그 외 참고사항
 - 없는 필드를 쿼리 날려도 에러는 나지 않고 표시만 안된다.
     - 다만 권한이 없는 필드를 쿼리날리면 에러.
     - field : username (o) → user_name / usename (x) 에러는 안남. 그러나 username이라는 값도 없음.
@@ -57,7 +57,9 @@ x-app-usage: {
 
 - - - 
 
-## [IG User Business Discovery](https://developers.facebook.com/docs/instagram-api/reference/ig-user/business_discovery)
+# [2. Instagram Graph API Reference](https://developers.facebook.com/docs/instagram-api/reference)
+
+## 2-1. [IG User Business Discovery](https://developers.facebook.com/docs/instagram-api/reference/ig-user/business_discovery)
 
 #### Permissions: 
 - [`instagram_basic`](https://developers.facebook.com/docs/permissions/reference/instagram_basic)
@@ -91,7 +93,7 @@ response = requests.get(url, params=params)
 
 <br>
 
-## [IG Hashtag Search](https://developers.facebook.com/docs/instagram-api/guides/hashtag-search) / [IG Hashtag](https://developers.facebook.com/docs/instagram-api/reference/ig-hashtag)
+## 2-2. [IG Hashtag Search](https://developers.facebook.com/docs/instagram-api/guides/hashtag-search) / [IG Hashtag](https://developers.facebook.com/docs/instagram-api/reference/ig-hashtag)
 
 #### Features
 - [`Instagram Public Content Access`](https://developers.facebook.com/docs/features-reference/instagram-public-content-access/)
@@ -145,7 +147,7 @@ response = requests.get(url, params=params)
 
 <br>
 
-## other
+## 2-3. other
 
 #### [Handling Errors](https://developers.facebook.com/docs/graph-api/guides/error-handling)
 - 실패한 API 요청에서 발생하는 일반적인 오류 응답 
