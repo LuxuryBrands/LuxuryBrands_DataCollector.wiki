@@ -150,10 +150,15 @@ response = requests.get(url, params=params)
 ## 2-3. other
 
 #### [Handling Errors](https://developers.facebook.com/docs/graph-api/guides/error-handling)
-- 실패한 API 요청에서 발생하는 일반적인 오류 응답 
+- 실패한 API 요청에서 발생하는 일반적인 오류 응답
+
+#### [Error Codes](https://developers.facebook.com/docs/instagram-basic-display-api/reference/error-codes/)
+- instagram graph api 응답 에러 코드 유형
+
 #### [Debug Requests](https://developers.facebook.com/docs/graph-api/guides/debugging)
 - 디버그 모드가 활성화된 경우 그래프 API 응답에 요청의 잠재적인 문제를 설명하는 추가 필드를 포함할 수 있습니다.
 - 디버그 모드를 활성화하려면 `debug` 쿼리 문자열 매개변수를 사용하세요. 예를 들면 다음과 같습니다.
+
 #### [Paginated Results](https://developers.facebook.com/docs/graph-api/results)
 ```
 {
