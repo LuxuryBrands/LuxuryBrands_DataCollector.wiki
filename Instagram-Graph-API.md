@@ -48,74 +48,14 @@ x-app-usage: {
 
 <br>
 
-## [ACCESS TOKEN](https://developers.facebook.com/docs/facebook-login/guides/access-tokens)
-
-#### 만료기한 체크
-```
-import requests
-import datetime
-
-def check_expire(access_token):
-    """
-    :return: YYYY-MM-DD hh:mm:ss
-    """
-    url = f"https://graph.facebook.com/v17.0/debug_token"
-
-    params = {
-        "input_token": access_token,
-        "access_token": access_token,
-    }
-
-    res = requests.get(end_point, params=params)
-    expires_at = res.json()["data"]["expires_at"]
-
-    return datetime.datetime.fromtimestamp(expires_at)
-```
-
-#### 장기토큰으로 전환 (FB개발자 웹에서도 가능)
-```
-def token_exchange(CLIENT_ID, CLIENT_SECRET, access_token):
-    """
-    장기토큰으로 전환.
-    앱 설정에서 클라이언트 ID, SECRET 확인 가능.
-    """
-    end_point = f"https://graph.facebook.com/v17.0/oauth/access_token"
-    params = {
-        "grant_type": "fb_exchange_token",
-        "client_id": CLIENT_ID,
-        "client_secret": CLIENT_SECRET,
-        "fb_exchange_token": access_token
-    }
-    res = requests.get(end_point, params=params)
-    token = res.json()["access_token"]
-    print(token)
-    return token
-```
-
-#### [access token 에서 ig user id 얻는 방법](https://developers.facebook.com/docs/instagram-api/getting-started)
-- step : `access token` → `facebook page id` → `instagram user id`
-- facebook user id는 필요 없음
-```
-url = "https://graph.facebook.com/v17.0"
-access_token = ""
-
-res = requests.get(url + "/me/accounts",
-                   params={"access_token":access_token})
-fb_page_id = res.json()["data"][0]["id"]
-
-res = requests.get(url + f"/{fb_page_id}",
-                   params={"fields": "instagram_business_account", "access_token":access_token})
-ig_user_id = res.json()["instagram_business_account"]["id"]
-```
-
-<br>
-
 ## 그 외 참고사항
 - 없는 필드를 쿼리 날려도 에러는 나지 않고 표시만 안된다.
     - 다만 권한이 없는 필드를 쿼리날리면 에러.
     - field : username (o) → user_name / usename (x) 에러는 안남. 그러나 username이라는 값도 없음.
 
 <br>
+
+- - - 
 
 ## [IG User Business Discovery](https://developers.facebook.com/docs/instagram-api/reference/ig-user/business_discovery)
 
